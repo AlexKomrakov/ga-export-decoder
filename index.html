@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Authenticator Export Decoder</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>GA Export Decoder</h1>
+    <p class="subtitle">Decode Google Authenticator export QR codes and convert to other formats</p>
+    <p class="privacy-notice">All processing happens in your browser. Your secrets never leave your device.</p>
+  </header>
+
+  <main>
+    <div id="drop-zone" class="drop-zone">
+      <div class="drop-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <p class="drop-text">Drop QR code image(s) here or click to upload</p>
+      <p class="drop-hint">Supports multiple images for batch exports</p>
+      <p class="drop-status"></p>
+      <input type="file" id="file-input" accept="image/*" multiple hidden>
+    </div>
+
+    <section id="results" class="hidden">
+      <h2 id="summary"></h2>
+
+      <div id="export-buttons" class="export-buttons">
+        <button id="btn-copy-uris" title="Copy otpauth:// URIs to clipboard">Copy URIs</button>
+        <button id="btn-show-qr" title="Show individual QR codes">QR Codes</button>
+        <button id="btn-aegis" title="Download Aegis JSON export">Aegis</button>
+        <button id="btn-raivo" title="Download Raivo JSON export">Raivo</button>
+        <button id="btn-andotp" title="Download andOTP JSON export">andOTP</button>
+        <button id="btn-text" title="Download plain text export">Plain Text</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Issuer</th>
+              <th>Account</th>
+              <th>Type</th>
+              <th>Secret</th>
+              <th>Digits</th>
+              <th>Algorithm</th>
+            </tr>
+          </thead>
+          <tbody id="accounts-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="qr-codes" class="qr-codes hidden"></section>
+  </main>
+
+  <footer>
+    <p>Based on <a href="https://github.com/yehudah/google-authenticator-exporter" target="_blank" rel="noopener">google-authenticator-exporter</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/protobufjs@7.4.0/dist/protobuf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="js/decoder.js"></script>
+  <script src="js/exporters.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
